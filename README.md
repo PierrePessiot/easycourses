@@ -23,7 +23,11 @@ Une liste de courses simple, rapide et jolie, pensée pour le téléphone : rayo
 - **Budget** : enveloppe du mois, reste à dépenser, projection en fin de mois, coût estimé de la liste.
 - **Prix** : évolution du prix de chaque produit et comparaison entre magasins.
 - **Stats** : dépenses par semaine, mois ou année, panier moyen, produits les plus achetés.
-- Thèmes clair / sombre, ambiances, tailles de texte, visite guidée, sauvegarde et restauration.
+- Thèmes clair / sombre, ambiances, tailles de texte, sauvegarde et restauration.
+
+### Visite guidée
+
+Au premier lancement, une visite en 6 écrans présente l'app : ajouter et cocher, le menu ⋯, les tickets, le budget et les stats, les réglages. La case **« Ne plus afficher au lancement »** (cochée par défaut) évite qu'elle revienne. Dans la version Claude, ce choix est mémorisé sur votre compte, donc aussi sur vos autres appareils. Vous pouvez la revoir à tout moment depuis **⚙️ Réglages**.
 
 ## Deux versions, un seul fichier
 

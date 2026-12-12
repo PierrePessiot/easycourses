@@ -754,6 +754,8 @@
   .tour .navrow{display:flex;gap:8px;margin-top:12px}
   .tour .navrow .linkbtn{margin:10px 0 0;flex:none}
   .tour .navrow .primary{margin:10px 0 0;flex:1}
+  .tour .tourno{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;color:var(--muted);font-size:.92rem;cursor:pointer}
+  .tour .tourno input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   .tour .skip{display:block;margin:8px auto 0;border:0;background:none;color:var(--muted);text-decoration:underline;min-height:40px;cursor:pointer}
 
   :focus-visible{outline:3px solid #2B6BFF;outline-offset:2px}
@@ -4320,6 +4322,7 @@
   function closeSheet(){
     if(sheetEl.hidden) return;
     var wasPconf = sheetMode==="pconf";
+    if(sheetMode==="tour" && tourNoMore) tourMark();
     if(sheetMode==="scan" || sheetMode==="scanpick"){ scanQueue = []; scanTotal = 0; if(scan) freePrev(scan); }
     sheetEl.hidden = true; backdropEl.hidden = true; sheetMode = null;
     sheetEl.style.bottom = ""; sheetEl.style.maxHeight = "";
@@ -4661,6 +4664,7 @@
     state.shops = sanitizeShops(o.shops); state.cnt = sanitizeCnt(o.cnt); state.ph = sanitizePH(o.ph); state.cat = sanitizeCat(o.cat);
     closeSheet(); render(); save(); toast("Sauvegarde restaurée",true);
   }
+  document.addEventListener("change",function(e){ if(e.target && e.target.id==="tourNoMore") tourNoMore = !!e.target.checked; });
   document.addEventListener("change",function(e){
     var t = e.target; if(!t || t.id!=="bkFile" || !t.files || !t.files[0]) return;
     var f = t.files[0], r = new FileReader();
@@ -5051,8 +5055,21 @@
       "Les réglages ⚙️ changent l'<b>ambiance</b> (disco, Noël, néon…), la taille du texte, les rayons et la sauvegarde.",
       "Vous pourrez <b>revoir cette visite</b> à tout moment dans les réglages."]}
   ];
-  var tourI = 0;
-  function tourMark(){ try{ localStorage.setItem(TOUR_KEY,"1"); }catch(e){} }
+  var tourI = 0, tourNoMore = true;
+  // « Ne plus afficher au lancement » : mémorisé sur l'appareil et, dans Claude, dans l'espace personnel du compte
+  // (data/users/<id>/prefs, privé), pour que la visite ne revienne pas sur un autre appareil ou une session neuve.
+  function tourUserDoc(){
+    if(!window.claude || typeof claude.use!=="function") return Promise.resolve(null);
+    return Promise.all([claude.use("db"),claude.use("user")]).then(function(r){
+      var db = r[0], u = r[1];
+      if(!db || !u || typeof u.id!=="function") return null;
+      return Promise.resolve(u.id()).then(function(id){ return id ? db.doc("data/users/"+id+"/prefs") : null; });
+    }).catch(function(){ return null; });
+  }
+  function tourMark(){
+    try{ localStorage.setItem(TOUR_KEY,"1"); }catch(e){}
+    tourUserDoc().then(function(ref){ if(ref && typeof ref.set==="function") return ref.set({tourSeen:true}); }).catch(function(){});
+  }
   function tourHtml(){
     var st = TOUR[tourI], last = tourI===TOUR.length-1;
     return '<div class="tour"><div class="te" aria-hidden="true">'+st.e+'</div><h3>'+st.t+'</h3>'+
@@ -5060,10 +5077,11 @@
       '<div class="dots" aria-label="Étape '+(tourI+1)+' sur '+TOUR.length+'" role="img">'+TOUR.map(function(_,i){return '<i'+(i===tourI?' class="on"':'')+'></i>';}).join("")+'</div>'+
       '<div class="navrow">'+(tourI>0?'<button type="button" class="linkbtn" data-do="tourPrev">Précédent</button>':'')+
       '<button type="button" class="primary" data-do="tourNext">'+(last?'C\'est parti !':'Suivant')+'</button></div>'+
+      '<label class="tourno"><input type="checkbox" id="tourNoMore"'+(tourNoMore?' checked':'')+'> Ne plus afficher au lancement</label>'+
       (last?'':'<button type="button" class="skip" data-do="closeSheet">Passer la visite</button>')+'</div>';
   }
   function openTour(){
-    tourI = 0; tourMark();
+    tourI = 0;
     openSheet("tour","Visite guidée",tourHtml(),'[data-do="tourNext"]');
   }
   function tourGo(d){
@@ -5077,7 +5095,21 @@
     if(tourChecked) return; tourChecked = true;
     var seen = false; try{ seen = localStorage.getItem(TOUR_KEY)==="1"; }catch(e){}
     if(seen || store) return;
-    setTimeout(function(){ if(sheetEl.hidden && !addOpen) openTour(); },700);
+    var t0 = Date.now(), done = false;
+    function go(remote){
+      if(done) return; done = true;
+      if(remote){ try{ localStorage.setItem(TOUR_KEY,"1"); }catch(e){} return; }
+      setTimeout(function(){ if(sheetEl.hidden && !addOpen) openTour(); },Math.max(0,700-(Date.now()-t0)));
+    }
+    setTimeout(function(){ go(false); },3000);   // pas de réponse : on affiche la visite
+    tourUserDoc().then(function(ref){
+      if(!ref || typeof ref.get!=="function") return go(false);
+      return Promise.resolve(ref.get()).then(function(snap){
+        var ex = snap && (typeof snap.exists==="function" ? snap.exists() : snap.exists);
+        var d = ex===false || !snap ? null : (typeof snap.data==="function" ? snap.data() : snap.data);
+        go(!!(d && d.tourSeen));
+      });
+    }).catch(function(){ go(false); });
   }
 
   /* ---------- Modifier un produit (nom, quantité, note) ---------- */
