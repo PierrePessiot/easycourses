@@ -83,5 +83,3 @@ Pour tester, servez simplement le dossier : `python3 -m http.server` puis ouvrez
 ## Licence
 
 [MIT](LICENSE) © PierrePessiot. Le dossier `pdfjs/` contient [pdf.js](https://github.com/mozilla/pdf.js) de Mozilla, sous licence Apache 2.0.
-
-Conçu avec l'aide de [Claude](https://claude.ai).
