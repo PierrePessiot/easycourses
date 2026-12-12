@@ -1,0 +1,3 @@
+# EasyCourses
+
+Dépôt en préparation.
