@@ -1,0 +1,6 @@
+# Liste locale de mots personnels pour scripts/check-privacy.sh (ne jamais publier)
+.privacy-words
+# Sauvegardes et exports de l'app
+liste-courses-*.json
+*.json
+.DS_Store
