@@ -4,13 +4,16 @@ Une liste de courses simple, rapide et jolie, pensée pour le téléphone : rayo
 
 **👉 [Essayer la démo](https://pierrepessiot.github.io/easycourses/)** (version locale, données fictives)
 
-| Liste | Budget | Tickets |
-|---|---|---|
-| ![Liste](docs/captures/mobile-list.png) | ![Budget](docs/captures/mobile-budget.png) | ![Tickets](docs/captures/mobile-tickets.png) |
-
-| Prix par magasin | Statistiques |
-|---|---|
-| ![Prix](docs/captures/desktop-prices.png) | ![Stats](docs/captures/desktop-stats.png) |
+<p align="center">
+  <img src="docs/captures/iphone-list.png" width="240" alt="Liste de courses par rayons">
+  <img src="docs/captures/iphone-budget.png" width="240" alt="Budget du mois">
+  <img src="docs/captures/iphone-stats.png" width="240" alt="Statistiques de dépenses">
+</p>
+<p align="center">
+  <img src="docs/captures/iphone-tickets.png" width="240" alt="Tickets importés">
+  <img src="docs/captures/iphone-prices.png" width="240" alt="Comparaison des prix par magasin">
+  <img src="docs/captures/iphone-dark-list.png" width="240" alt="Mode sombre">
+</p>
 
 ## Fonctionnalités
 
