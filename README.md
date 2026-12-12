@@ -1,8 +1,16 @@
 # 🛒 EasyCourses
 
+[![Démo en ligne](https://img.shields.io/badge/d%C3%A9mo-en%20ligne-1B7F5C)](https://pierrepessiot.github.io/easycourses/)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Vérification données personnelles](https://github.com/PierrePessiot/easycourses/actions/workflows/privacy.yml/badge.svg)](https://github.com/PierrePessiot/easycourses/actions/workflows/privacy.yml)
+
+🇫🇷 Français · [🇬🇧 English](README.en.md)
+
 Une liste de courses simple, rapide et jolie, pensée pour le téléphone : rayons, quantités, mode magasin, budget du mois, suivi des prix et statistiques de dépenses.
 
 **👉 [Essayer la démo](https://pierrepessiot.github.io/easycourses/)** (version locale, données fictives)
+
+<p align="center"><img src="docs/captures/demo.gif" width="300" alt="Ajout d'un produit, produits cochés, puis budget et statistiques"></p>
 
 <p align="center">
   <img src="docs/captures/iphone-list.png" width="240" alt="Liste de courses par rayons">
@@ -83,5 +91,3 @@ Pour tester, servez simplement le dossier : `python3 -m http.server` puis ouvrez
 ## Licence
 
 [MIT](LICENSE) © PierrePessiot. Le dossier `pdfjs/` contient [pdf.js](https://github.com/mozilla/pdf.js) de Mozilla, sous licence Apache 2.0.
-
-Conçu avec l'aide de [Claude](https://claude.ai).
